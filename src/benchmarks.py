@@ -1,18 +1,18 @@
 """Benchmark suite: 23 classical functions + CEC2017.
 
 Vectorised: f(x) accepts x of shape (d,) or (n, d) and returns (n,) or scalar.
-If `opfunu` is importable (looked up in sys.path and in D:/pylibs), the full
-official 29-function CEC2017 suite (cec2017_all) is used automatically;
-otherwise a built-in 9-function shifted+rotated set (shifted_rotated_set) is used.
+If `opfunu` is importable, the official 29-function CEC2017 suite (cec2017_all)
+is used; otherwise a built-in 9-function shifted+rotated set is used.
+Set PYLIBS to an extra package directory if opfunu is installed outside sys.path.
 """
 import os
 import sys
 
 import numpy as np
 
-for _p in (os.environ.get("PYLIBS"), "D:/pylibs", "D:////pylibs"):
-    if _p and os.path.isdir(_p) and _p not in sys.path:
-        sys.path.append(_p)
+_p = os.environ.get("PYLIBS")
+if _p and os.path.isdir(_p) and _p not in sys.path:
+    sys.path.append(_p)
 
 
 # --------------------------------------------------------------------------

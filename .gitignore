@@ -1,6 +1,5 @@
 __pycache__/
 *.pyc
-paper_texbuild/
 *.aux
 *.log
 *.out
